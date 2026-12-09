@@ -1,4 +1,3 @@
-cat > README.md << 'EOF'
 
 \# S3 Lambda Image Compression
 
@@ -165,4 +164,3 @@ Delete the buckets, Lambda function, layer, IAM role and policy, alarm,
 SNS topic and log group to avoid costs.
 
 EOF
-
