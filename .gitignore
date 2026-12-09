@@ -1,0 +1,6 @@
+cat > .gitignore << 'EOF'
+layer/
+*.zip
+__pycache__/
+.env
+EOF
