@@ -16,29 +16,17 @@ alarm sends an email when the function fails.
 \## Architecture
 
 
-
 ```mermaid
-
 flowchart LR
-
-&#x20;   U\[User] -->|"1 Upload image"| S\[("S3 Source Bucket")]
-
-&#x20;   S -->|"2 S3 event trigger"| L\["Lambda: image-processor"]
-
-&#x20;   L -->|"3 Resized image"| D\[("S3 Destination Bucket")]
-
-&#x20;   L -->|"4 Logs"| C\["CloudWatch Logs"]
-
-&#x20;   C -->|"5 Errors metric"| A\["CloudWatch Alarm"]
-
-&#x20;   A -->|"6 Notify"| N\["SNS Topic"]
-
-&#x20;   N -->|"7 Email alert"| E\["Email"]
-
-&#x20;   I\["IAM Role"] -.->|"permissions"| L
-
+    U[User] -->|"1 Upload image"| S[("S3 Source Bucket")]
+    S -->|"2 S3 event trigger"| L["Lambda: image-processor"]
+    L -->|"3 Resized image"| D[("S3 Destination Bucket")]
+    L -->|"4 Logs"| C["CloudWatch Logs"]
+    C -->|"5 Errors metric"| A["CloudWatch Alarm"]
+    A -->|"6 Notify"| N["SNS Topic"]
+    N -->|"7 Email alert"| E["Email"]
+    I["IAM Role"] -.->|"permissions"| L
 ```
-
 
 
 \## Services used
@@ -95,7 +83,7 @@ S3, Lambda, IAM, CloudWatch (logs and alarm), SNS
 
 4\. Add the Pillow library as a Lambda layer
 
-5\. Set the environment variable `DEST\_BUCKET`
+5\. Set the environment variable `DEST_BUCKET`
 
 6\. Add the S3 trigger on the source bucket (all object create events)
 
@@ -163,4 +151,3 @@ Delete the buckets, Lambda function, layer, IAM role and policy, alarm,
 
 SNS topic and log group to avoid costs.
 
-EOF
