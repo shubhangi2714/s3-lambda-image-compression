@@ -1,4 +1,3 @@
-cat > lambda_function.py << 'EOF'
 import os
 import boto3
 from io import BytesIO
@@ -33,4 +32,4 @@ def lambda_handler(event, context):
             raise
 
     return {"statusCode": 200}
-EOF
+
